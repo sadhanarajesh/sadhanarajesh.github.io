@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rakshi Bridal Makeover</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF7F0;--bg2:#F3EADB;--blush:#F3DDD6;--gold:#B8924A;--gold2:#D9BF8C;--ink:#3B2A22;--mute:#7A665A;--card:#FFFDF9;--line:rgba(184,146,74,.45);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1D1511;--bg2:#271C16;--blush:#3A2622;--gold:#D9BF8C;--gold2:#B8924A;--ink:#F4EADB;--mute:#B9A594;--card:#2B1F19;--line:rgba(217,191,140,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1D1511;--bg2:#271C16;--blush:#3A2622;--gold:#D9BF8C;--gold2:#B8924A;--ink:#F4EADB;--mute:#B9A594;--card:#2B1F19;--line:rgba(217,191,140,.4);color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:70px;height:auto}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.7 Jost,system-ui,sans-serif}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.1;margin:0}
+h2{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:.6rem}
+h3{font-size:1.5rem}
+p{margin:0 0 1rem}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+section{padding:clamp(3.5rem,9vw,7rem) clamp(1.2rem,5vw,4rem)}
+.wrap{max-width:1180px;margin:auto}
+.lead{color:var(--mute);max-width:56ch;font-size:1.05rem}
+.alt{background:var(--bg2)}
+.btn{display:inline-block;padding:.85rem 1.8rem;border:1px solid var(--gold);background:var(--gold);color:#fff;font:400 .9rem Jost;letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:.3s}
+:root:not([data-theme="light"]) .btn{color:#1D1511}
+.btn:hover{background:transparent;color:var(--gold)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--gold);color:#fff}
+.sm{padding:.5rem 1.1rem;font-size:.82rem}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:.9rem clamp(1.2rem,4vw,3rem);padding-top:calc(.9rem + env(safe-area-inset-top,0px));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font:500 1.4rem 'Cormorant Garamond',serif;text-decoration:none;color:var(--ink)}
+nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;font-size:.88rem}
+nav ul a{text-decoration:none;color:var(--mute)}nav ul a:hover{color:var(--gold)}
+#menu{display:none;background:none;border:1px solid var(--line);color:var(--ink);padding:.4rem .8rem;font:inherit}
+@media(max-width:900px){#menu{display:block}nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:1rem 1.5rem;border-bottom:1px solid var(--line)}nav ul.open{display:flex}}
+/* photo placeholders */
+.ph{position:relative;width:100%;height:100%;min-height:140px;background:linear-gradient(135deg,var(--blush),var(--bg2) 55%,var(--gold2));display:flex;align-items:center;justify-content:center;color:var(--mute);font:italic 1rem 'Cormorant Garamond',serif;text-align:center;padding:1rem}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph svg{position:absolute;inset:0;width:100%;height:100%}
+/* hero */
+#hero{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;padding-top:7rem;position:relative;overflow:hidden}
+#hero h1{font-size:clamp(2.8rem,7vw,5.6rem);margin-bottom:1.2rem}
+#hero h1 span{display:block;opacity:0;transform:translateY(24px);animation:up 1s .15s forwards}
+#hero h1 span+span{animation-delay:.45s}#hero h1 span+span+span{animation-delay:.75s}
+@keyframes up{to{opacity:1;transform:none}}
+.hero-img{position:relative;aspect-ratio:3/4;max-height:78vh;justify-self:center;width:100%;max-width:460px;border:1px solid var(--gold);padding:12px}
+.hero-img>[data-photo]{height:100%}.mini{position:absolute;right:-1.4rem;top:2.5rem;width:38%;aspect-ratio:3/4;border:1px solid var(--gold);padding:6px;background:var(--bg);box-shadow:0 12px 30px rgba(59,42,34,.22)}.mini>div{height:100%}@media(max-width:860px){.mini{right:.5rem}}
+.badge{position:absolute;left:-1.5rem;bottom:2.5rem;width:130px;height:130px;border-radius:50%;background:var(--card);border:1px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:.75rem;line-height:1.3;animation:float 5s ease-in-out infinite;box-shadow:0 10px 30px rgba(59,42,34,.15)}
+.badge b{font:500 2.2rem 'Cormorant Garamond',serif;color:var(--gold);line-height:1}
+@keyframes float{50%{transform:translateY(-10px)}}
+.cta{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.8rem}
+@media(max-width:860px){#hero{grid-template-columns:1fr}.badge{left:.5rem}}
+.strip{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem 4rem;padding:2rem 1rem;border-block:1px solid var(--line);background:var(--card);text-align:center}.strip b{display:block;font:500 2.4rem 'Cormorant Garamond',serif;color:var(--gold);line-height:1}.strip span{font-size:.85rem;color:var(--mute)}
+h2::after{content:"";display:block;width:64px;height:1px;background:var(--gold);margin-top:.9rem}footer h2::after{margin-inline:auto}
+/* about */
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem;align-items:center}
+.about .pic{aspect-ratio:4/5;border:1px solid var(--gold);padding:10px}.about .pic>div{height:100%}
+.tl{border-left:1px solid var(--gold);margin:1.5rem 0;padding-left:1.4rem}
+.tl div{margin-bottom:.9rem}.tl b{font:500 1.3rem 'Cormorant Garamond',serif;color:var(--gold);display:block}
+.pills{display:flex;flex-wrap:wrap;gap:.6rem}.pills span{border:1px solid var(--line);padding:.3rem .9rem;font-size:.85rem}
+@media(max-width:860px){.about{grid-template-columns:1fr;gap:2rem}}
+/* services */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.6rem;margin-top:2.5rem}
+.card{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .35s,border-color .35s}
+.card:hover{transform:translateY(-6px);border-color:var(--gold)}
+.card .im{aspect-ratio:4/3;overflow:hidden}
+.card .bd{padding:1.2rem 1.3rem 1.4rem;display:flex;flex-direction:column;flex:1}
+.card .bd p{font-size:.9rem;color:var(--mute);flex:1}
+.price{font:500 1.15rem 'Cormorant Garamond',serif;color:var(--gold);margin-bottom:.8rem}
+/* gallery */
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.5rem 0}
+.filters button{background:none;border:1px solid var(--line);color:var(--ink);padding:.45rem 1.1rem;font:inherit;font-size:.88rem;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--gold);color:#fff;border-color:var(--gold)}
+.ba{position:relative;aspect-ratio:4/5;overflow:hidden;cursor:ew-resize;user-select:none;touch-action:pan-y;border:1px solid var(--line)}
+.ba .after{position:absolute;inset:0}.ba .before{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+.ba .before .ph{filter:grayscale(.6) brightness(.95)}
+.ba .bar{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.3)}
+.ba .bar::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:var(--card);color:var(--gold);display:grid;place-items:center;border:1px solid var(--gold)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .tag{position:absolute;bottom:.7rem;font-size:.75rem;background:var(--card);padding:.1rem .6rem;z-index:2}
+.gi{aspect-ratio:1;cursor:zoom-in;border:1px solid var(--line);overflow:hidden;background:none;padding:0;display:block;width:100%}
+.gi:hover .ph{transform:scale(1.05)}.gi .ph{transition:transform .6s}
+.gmeta{font-size:.85rem;color:var(--mute);margin-top:.4rem}
+#lb{position:fixed;inset:0;z-index:100;background:rgba(20,12,9,.92);display:none;align-items:center;justify-content:center;padding:1.5rem}
+#lb.on{display:flex}#lb .box{width:min(90vw,520px);aspect-ratio:4/5;position:relative}
+#lb button{position:absolute;top:1rem;right:1.2rem;background:none;border:1px solid #fff;color:#fff;padding:.4rem .9rem;font:inherit;cursor:pointer}
+/* reviews (swipe carousel) */
+.stars{color:var(--gold);letter-spacing:.2em}
+.rv-wrap{display:flex;align-items:center;gap:.6rem;margin-top:2rem}
+.nav{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--gold);font-size:1.6rem;line-height:1;cursor:pointer;transition:.3s}.nav:hover{background:var(--gold);color:#fff}
+.track{flex:1;min-width:0;display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px}.track::-webkit-scrollbar{display:none}
+.rv{flex:0 0 min(88%,390px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);padding:1.8rem 1.6rem;display:flex;flex-direction:column;justify-content:space-between;min-height:270px}.rv blockquote{font:italic 400 1.25rem/1.5 'Cormorant Garamond',serif;margin:.8rem 0 1.2rem}.who{font:500 .95rem Jost;margin:0;color:var(--gold)}
+@media(max-width:600px){.nav{display:none}}
+/* why */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;margin-top:2.5rem;border:1px solid var(--line)}
+.why div{padding:2rem 1.6rem;border:1px solid var(--line);margin:-1px 0 0 -1px}
+.why p{font-size:.9rem;color:var(--mute);margin:.5rem 0 0}
+/* inspiration */
+.board{columns:3 220px;column-gap:1rem;margin-top:2rem}
+.board div{break-inside:avoid;margin-bottom:1rem;border:1px solid var(--line);position:relative}
+.board .ph{min-height:0}.board .cap{position:absolute;left:0;bottom:0;right:0;padding:.5rem .8rem;background:linear-gradient(transparent,rgba(30,18,12,.6));color:#fff;font:italic 1.05rem 'Cormorant Garamond',serif}
+/* quiz + countdown */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--gold);padding:clamp(1.4rem,3vw,2.4rem)}
+.opts{display:grid;gap:.6rem;margin:1rem 0}
+.opts button{text-align:left;background:none;border:1px solid var(--line);color:var(--ink);padding:.8rem 1rem;font:inherit;cursor:pointer;transition:.25s}
+.opts button:hover{border-color:var(--gold);background:var(--bg2)}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;text-align:center;margin-top:1rem}
+.cd div{border:1px solid var(--line);padding:1rem .3rem}.cd b{display:block;font:500 clamp(1.8rem,5vw,2.8rem) 'Cormorant Garamond',serif;color:var(--gold);line-height:1}
+.cd span{font-size:.78rem;color:var(--mute)}
+/* form */
+label{display:block;font-size:.85rem;margin:1rem 0 .3rem;color:var(--mute)}
+input,select,textarea{width:100%;padding:.75rem .9rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media(max-width:600px){.frow{grid-template-columns:1fr}}
+.msg{margin-top:1rem;padding:.8rem 1rem;border-left:3px solid var(--gold);background:var(--bg2);font-size:.92rem;display:none}
+/* contact + footer */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.4rem;margin-top:2rem}
+.contact div{border:1px solid var(--line);padding:1.4rem;background:var(--card)}
+.contact h3{margin-bottom:.4rem}.contact p{margin:0;color:var(--mute);font-size:.92rem}
+footer{background:#2A1D17;color:#EADFCB;padding:4rem clamp(1.2rem,5vw,4rem) 2rem;text-align:center}
+footer h2{color:var(--gold2);font-size:2.2rem}footer ul{list-style:none;padding:0;margin:1.5rem 0;display:flex;flex-wrap:wrap;gap:1.4rem;justify-content:center;font-size:.9rem}
+footer a{text-decoration:none}footer a:hover{color:var(--gold2)}
+.wa{position:fixed;right:1.1rem;bottom:calc(1.1rem + env(safe-area-inset-bottom,0px));z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .3s;border:0;cursor:pointer}
+.wa:hover{transform:scale(1.1)}
+.wa svg{width:30px;height:30px;fill:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}#hero h1 span{opacity:1;transform:none}}
+</style></head>
+<body>
+<nav aria-label="Main"><a class="logo" href="#hero">Rakshi Bridal Makeover</a>
+<button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+<ul id="links"><li><a href="#about">About</a></li><li><a href="#collection">Collection</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#love">Reviews</a></li><li><a href="#inspire">Inspiration</a></li><li><a href="#finder">Style finder</a></li><li><a href="#book">Book</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+
+<section id="hero"><div>
+<h1><span>Every Bride Deserves</span><span>Her Own Kind</span><span>of Magic.</span></h1>
+<p class="lead">Enhancing your natural beauty with elegance, artistry and perfection since 2016.</p>
+<div class="cta"><a class="btn" href="#portfolio">Explore Our Looks</a><a class="btn ghost" href="#book">Book Your Appointment</a></div></div>
+<div class="hero-img"><div data-photo="hero"></div><div class="mini"><div data-photo="hero2"></div></div><div class="badge"><b>9+</b>Years of Beauty<br>&amp; Artistry</div></div></section>
+
+<div class="strip"><div><b>400+</b><span>Brides styled</span></div><div><b>2016</b><span>Creating looks since</span></div><div><b>4</b><span>Towns served</span></div></div>
+
+<section id="about" class="alt"><div class="wrap about">
+<div class="pic"><div data-photo="artist"></div></div>
+<div><h2>The Artist Behind Your Beautiful Moments</h2>
+<p class="lead">With a passion for beauty and creativity, Rakshi Bridal Makeover has been creating beautiful transformations since 2016. Every client receives personal attention, professional care and a look designed to celebrate their individuality.</p>
+<p class="lead">Hello, I am Venikannan, a professionally trained beautician and makeup artist. Since 2016 I have styled more than 400 brides, shaping each look around the bride’s own vision so she looks natural and glowing on her day. Your complete satisfaction is my goal.</p>
+<div class="tl" id="timeline"></div>
+<div class="pills"><span>Professionally trained</span><span>Personal attention</span><span>Professional care</span><span>Personalised makeup services</span></div></div></div></section>
+
+<section id="collection"><div class="wrap"><h2>Our Makeup Collection</h2><p class="lead">Every look is designed around you. Tap Enquire Now on any service to start a WhatsApp enquiry.</p><div class="grid" id="services"></div></div></section>
+
+<section id="portfolio" class="alt"><div class="wrap"><h2>Before &amp; After Portfolio</h2><p class="lead">Drag the slider to see each transformation. Tap any photograph to enlarge it.</p>
+<div class="filters" id="filters" role="group" aria-label="Filter looks"></div>
+<div class="grid" id="gallery"></div></div></section>
+
+<section id="love"><div class="wrap"><h2>Customer Love</h2><p class="lead">Real words from real clients, shared on WeddingBazaar.</p>
+<div class="rv-wrap"><button class="nav" id="rp" aria-label="Previous review">‹</button><div class="track" id="track" tabindex="0" aria-label="Customer reviews, swipe to see more"></div><button class="nav" id="rn" aria-label="Next review">›</button></div></div></section>
+
+<section id="why" class="alt"><div class="wrap"><h2>Why Clients Choose Us</h2>
+<div class="why">
+<div><h3>Since 2016</h3><p>Years of experience behind every look.</p></div>
+<div><h3>Personalised Looks</h3><p>Designed around your features and your day.</p></div>
+<div><h3>Professional Service</h3><p>A professionally trained beautician and makeup artist.</p></div>
+<div><h3>Affordable Packages</h3><p>Clear options to fit your plans.</p></div>
+<div><h3>Natural &amp; Elegant</h3><p>A polished finish that still looks like you.</p></div>
+<div><h3>Friendly Care</h3><p>Easy, warm communication from enquiry to event.</p></div></div></div></section>
+
+<section id="inspire"><div class="wrap"><h2>Bridal Look Inspiration</h2><p class="lead">Browse styles and save the ones you love to mention when you book.</p><div class="board" id="board"></div></div></section>
+
+<section id="finder" class="alt"><div class="wrap two">
+<div class="panel"><h2 style="font-size:2.2rem">Makeup Style Finder</h2><div id="quiz"></div></div>
+<div class="panel"><h2 style="font-size:2.2rem">Wedding Countdown</h2><p class="lead">Enter your date to count down to the big day.</p>
+<label for="cdDate">Wedding date</label><input type="date" id="cdDate">
+<div class="cd" id="cd" aria-live="polite"><div><b>–</b><span>Days</span></div><div><b>–</b><span>Hours</span></div><div><b>–</b><span>Minutes</span></div><div><b>–</b><span>Seconds</span></div></div></div></div></section>
+
+<section id="book"><div class="wrap" style="max-width:760px"><h2>Book Your Appointment</h2><p class="lead">Fill in your details and we will open a WhatsApp message ready to send.</p>
+<form id="form" class="panel" style="margin-top:2rem" novalidate>
+<div class="frow"><div><label for="n">Name</label><input id="n" required autocomplete="name"></div><div><label for="p">Phone number</label><input id="p" type="tel" required autocomplete="tel"></div></div>
+<div class="frow"><div><label for="d">Event date</label><input id="d" type="date"></div><div><label for="e">Event type</label><select id="e"></select></div></div>
+<div class="frow"><div><label for="s">Preferred makeup style</label><select id="s"><option>Natural &amp; Minimal</option><option>Traditional</option><option>HD</option><option>Glam</option><option>Not sure yet</option></select></div><div><label for="l">Location</label><input id="l"></div></div>
+<label for="a">Additional requirements</label><textarea id="a" rows="3"></textarea>
+<p style="margin-top:1.4rem"><button class="btn" type="submit">Send on WhatsApp</button></p><div class="msg" id="msg" role="status"></div></form></div></section>
+
+<section id="contact"><div class="wrap"><h2>Get in Touch</h2>
+<div class="contact"><div><h3>WhatsApp</h3><p><a class="btn sm" href="#" data-wa style="margin-top:.5rem">Chat on WhatsApp</a></p></div>
+<div><h3>Phone</h3><p id="cPhone"></p></div><div><h3>Location</h3><p id="cLoc"></p></div><div><h3>Hours</h3><p id="cHrs"></p></div></div></div></section>
+
+<footer><h2>Rakshi Bridal Makeover</h2><p>Making Every Special Moment More Beautiful Since 2016.</p>
+<ul><li><a href="#about">About</a></li><li><a href="#collection">Collection</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#love">Reviews</a></li><li><a href="#book">Book</a></li><li><a href="#contact">Contact</a></li><li><a href="#" data-wa>WhatsApp</a></li></ul>
+<p style="font-size:.8rem;opacity:.7">© 2026 Rakshi Bridal Makeover</p></footer>
+
+<button class="wa" data-wa aria-label="Enquire on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.3.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.300 2.400 1.500.3.1.5.1.7-.1l.9-1.100c.2-.3.4-.2.6-.1l1.900.9c.3.1.5.2.5.3.1.2.1.9-.1 1.500z"/></svg></button>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><div class="box" id="lbBox"></div><button id="lbX">Close</button></div>
+
+<script>
+/* ===== EDIT YOUR BUSINESS DETAILS HERE ===== */
+const CONFIG={
+ whatsapp:"",            // digits only with country code, e.g. 919876543210
+ phone:"",               // shown in Contact
+ location:"Thanjavur, Kumbakonam, Thiruvarur and Pattukottai",
+ hours:"",               // business hours
+ photos:{hero:"",hero2:"",artist:""},   // image links for hero, small hero photo and artist photo
+ timeline:[{y:"2016",t:"Rakshi Bridal Makeover begins"},{y:"400+",t:"Brides styled so far"},{y:"Today",t:"Serving Thanjavur, Kumbakonam, Thiruvarur and Pattukottai"}]
+};
+/* Prices: leave "" to show "Price on Request". Add an image link in img. */
+const SERVICES=[
+["Traditional Bridal Makeup","A classic, timeless bridal look for your ceremony."],
+["HD Bridal Makeup","Camera-ready, flawless finish for photos and video."],
+["Engagement Makeup","A fresh, radiant look for your engagement."],
+["Reception Makeup","An elegant evening look that lasts all night."],
+["Wedding Guest Makeup","Polished makeup for family and friends."],
+["Party Makeup","Glowing looks for any celebration."],
+["Baby Shower Makeup","Soft, graceful makeup for the mother-to-be."],
+["Half Saree Function Makeup","A festive look made for your special function."],
+["Photoshoot Makeup","Makeup designed to look beautiful on camera."],
+["Natural & Minimal Makeup","Your own features, gently enhanced."],
+["Hairstyling","Styles to complete your look."],
+["Saree Draping","Neat, comfortable draping that suits you."]
+].map(s=>({name:s[0],desc:s[1],price:"",img:""}));
+/* Gallery: add real photos. before/after are image links. cat must match a filter. */
+const GALLERY=[
+{cat:"Bridal",title:"Bridal transformation",before:"",after:"",slider:true},
+{cat:"Engagement",title:"Engagement look",before:"",after:"",slider:true},
+{cat:"Natural",title:"Natural makeup look",before:"",after:"",slider:true},
+{cat:"Reception",title:"Reception look",before:"",after:"",slider:true},
+{cat:"Hair",title:"Hairstyling",after:""},
+{cat:"Bridal",title:"Bridal portrait",after:""}
+];
+/* Real reviews from WeddingBazaar. Add more as {name:"",stars:5,text:""} */
+const REVIEWS=[
+{name:"Sana",stars:5,text:"Rakshi is very professional and she explores every face flawlessly. The makeup done by her is natural. She keeps the smallest request."},
+{name:"Abina",stars:5,text:"Absolutely the BEST! She is more than accommodating with her busy schedule and goes above and beyond expectations! Her work is AMAZINGLY BEAUTIFUL."},
+{name:"Divya",stars:5,text:"She is professional, accurate, well planned and talented, she is effective to communicate, well responsive. Excellent makeup done by her on my sister."},
+{name:"Kasthuri",stars:5,text:"Veni akka did the make up for my wedding & reception. I was so amazed with the result. I couldn’t take my eyes off of me."},
+{name:"Sindhu",stars:5,text:"Such a responsive, very kind, professional and neat work done by veni. She is very good in makeup skill. She done a very natural subtle look."},
+{name:"Rajathi",stars:5,text:"Venikannan has been the best in terms of being professional and giving her best in her work, I loved the output."},
+{name:"Joy Franga",stars:5,text:"Excellent! Easy to communicate with and very responsive. She was prompt and professional, but most importantly she is a highly skilled makeup artist."},
+{name:"Sai Krish",stars:5,text:"Sister I like my look very much. She created a natural look for me and the bride, very affordable."},
+{name:"Dr Sujithra",stars:5,text:"I love your work very much sister. Very neat and natural look. I blindly suggest to my friends and relatives."},
+{name:"Neha",stars:5,text:"Veni was so professional and did her job the correct way. I loved her makeup. Everyone was so happy with the way she did my bridal makeup."},
+{name:"Sathya",stars:5,text:"Veni is a very talented makeup artist. I booked her for my reception. She asked my preferences before the event date."},
+{name:"Ram Kumar",stars:5,text:"Rakshi is an amazing make-up artist. I was very particular with the way I wanted my look to be, very subtle and natural yet unique."},
+{name:"Latha",stars:5,text:"Amazing makeup artist. She is amazing with her makeup skills and the charges are reasonable as compared to others."},
+{name:"Banumathi",stars:5,text:"Awesome service. Everyone asked me where you have done the makeup. My husband told me I was looking pretty on wedding day."},
+{name:"Vaishali",stars:5,text:"She was very friendly, and her makeup finishing was very nice!! She cared about client comfort and was very caring."},
+{name:"Swetha",stars:5,text:"Rakshi makeover is the best. Guys trust me, I didn’t do any trial makeup. She dolled up me so well and it was perfect to the core."},
+{name:"Suja",stars:5,text:"Veni is the best choice if you are in search of a wonderful makeup artist who has an expertise in bridal makeovers."},
+{name:"Preethi",stars:5,text:"ON TIME and PUNCTUAL. Professionally, make up was so good and elegant which made my big day even more special."},
+{name:"Kanakashree",stars:5,text:"She is so friendly. I like her service. Her work looks like a cinematic look. I feel like an actress."},
+{name:"Madumitha",stars:5,text:"Beautiful, Outstanding, Gorgeous work. Just loved it. Her work is best at its own. She dolled us in such a beautiful way."},
+{name:"Rohini",stars:5,text:"She is one of the best makeup artists I have seen. She is extremely professional and knowledgeable."},
+{name:"Parameshwari",stars:5,text:"I looked the best on my wedding day. All credit goes to veni mam. Thank you so much for making my special day to be remembered by everyone."},
+{name:"Kaviya",stars:5,text:"For the best wedding makeup, veni is the right person. She is so passionate and determined in her work. She helped me look natural and elegant."},
+{name:"Poojitha",stars:5,text:"I was very much satisfied with her in the trial itself. She takes care of everything, not only the makeup but also the hygiene. Makeup was awesome."},
+{name:"Vasantha",stars:5,text:"She did engagement makeup for my sister, she created a natural glow look, really good, hair style super."},
+{name:"Jeevitha",stars:5,text:"She is a very professional makeup artist. Her work has finesse and delivers elegant looks. It was an amazing experience."},
+{name:"Navya",stars:5,text:"She has been doing excellent work. Best bridal makeup artist with reasonable pricing."},
+{name:"Hari Priya",stars:5,text:"I am so glad that I had you as my makeup artist on my big day. You are a talented artist and I get many compliments for both looks."}
+];
+const INSPIRE=[["Traditional gold & red",1],["Soft glam",2],["Dewy natural",1],["Reception drama",2],["Minimal & fresh",1],["Photoshoot polish",2]];
+const EVENTS=["Wedding","Engagement","Reception","Baby Shower","Half Saree Function","Wedding Guest","Party","Photoshoot","Other"];
+
+/* ===== SITE CODE ===== */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let _g=0;const PAL=[["#F3DDD6","#D9BF8C","#8E1B2E","#C98F6B"],["#E8DCC8","#F3DDD6","#B8924A","#B87A55"],["#F6E7E0","#C9A96A","#5E2A3A","#D3A07C"],["#EFD9CF","#E8DCC8","#7A1F3D","#C28560"]];
+function portrait(l){const n=++_g,p=PAL[[...l].reduce((a,c)=>a+c.charCodeAt(0),0)%PAL.length];
+return `<svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(l)} illustration"><defs><linearGradient id="g${n}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p[0]}"/><stop offset="1" stop-color="${p[1]}"/></linearGradient></defs><rect width="200" height="250" fill="url(#g${n})"/><circle cx="100" cy="95" r="78" fill="none" stroke="#fff" stroke-opacity=".5"/><path d="M20 250c4-48 36-70 80-70s76 22 80 70z" fill="${p[2]}"/><path d="M62 205q38 34 76 0" fill="none" stroke="#E9CD8E" stroke-width="3"/><path d="M74 215q26 20 52 0" fill="none" stroke="#E9CD8E" stroke-width="2" stroke-dasharray="3 3"/><rect x="90" y="140" width="20" height="38" rx="8" fill="${p[3]}"/><path d="M58 92c0-52 84-52 84 0v10H58z" fill="#2A1A14"/><ellipse cx="100" cy="106" rx="38" ry="48" fill="${p[3]}"/><path d="M60 100c6-44 74-44 80 0c-18-22-62-22-80 0z" fill="#2A1A14"/><path d="M50 98c-8 50 6 96 50 100c-34-12-44-50-38-96z" fill="${p[2]}" opacity=".85"/><path d="M150 98c8 50-6 96-50 100c34-12 44-50 38-96z" fill="${p[2]}" opacity=".85"/><path d="M85 103q6-5 12 0M103 103q6-5 12 0" stroke="#2A1A14" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M88 128q12 8 24 0q-12 4-24 0z" fill="#9E2A3A"/><circle cx="100" cy="86" r="2.6" fill="#9E2A3A"/><path d="M100 62v20" stroke="#E9CD8E" stroke-width="1.5"/><circle cx="61" cy="122" r="4" fill="#E9CD8E"/><circle cx="139" cy="122" r="4" fill="#E9CD8E"/></svg>`}
+const photo=(src,label)=>`<div class="ph">${src?`<img src="${esc(src)}" alt="${esc(label)}" loading="lazy" decoding="async">`:portrait(label)}</div>`;
+$$("[data-photo]").forEach(e=>e.innerHTML=photo(CONFIG.photos[e.dataset.photo],e.dataset.photo==="hero"?"Bridal portrait":"Artist portrait"));
+$("#timeline").innerHTML=CONFIG.timeline.map(t=>`<div><b>${esc(t.y)}</b>${esc(t.t)}</div>`).join("");
+$("#menu").onclick=e=>{const o=$("#links").classList.toggle("open");e.target.setAttribute("aria-expanded",o)};
+$$("#links a").forEach(a=>a.onclick=()=>$("#links").classList.remove("open"));
+function waLink(text){return CONFIG.whatsapp?`https://wa.me/${CONFIG.whatsapp.replace(/\D/g,"")}?text=${encodeURIComponent(text)}`:""}
+function openWA(text){const u=waLink(text);if(u){window.open(u,"_blank","noopener");return true}alert("WhatsApp number not added yet. Add it in CONFIG.whatsapp.");return false}
+$$("[data-wa]").forEach(e=>e.onclick=ev=>{ev.preventDefault();openWA("Hello Rakshi Bridal Makeover, I would like to enquire about your services.")});
+/* services */
+$("#services").innerHTML=SERVICES.map((s,i)=>`<article class="card"><div class="im">${photo(s.img,s.name)}</div><div class="bd"><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p><div class="price">${s.price?esc(s.price):"Price on Request"}</div><button class="btn ghost sm" data-i="${i}">Enquire Now</button></div></article>`).join("");
+$$("#services button").forEach(b=>b.onclick=()=>openWA(`Hello, I would like to enquire about ${SERVICES[b.dataset.i].name}.`));
+/* gallery */
+const cats=["All",...new Set(GALLERY.map(g=>g.cat))];
+$("#filters").innerHTML=cats.map((c,i)=>`<button aria-pressed="${i==0}">${c}</button>`).join("");
+function drawGallery(f){
+ $("#gallery").innerHTML=GALLERY.filter(g=>f==="All"||g.cat===f).map((g,i)=>g.slider?
+ `<div><div class="ba"><div class="after">${photo(g.after,"After")}</div><div class="before">${photo(g.before,"Before")}</div><div class="bar"></div><span class="tag" style="left:.7rem">Before</span><span class="tag" style="right:.7rem">After</span><input type="range" min="0" max="100" value="50" aria-label="Compare before and after: ${esc(g.title)}"></div><div class="gmeta">${esc(g.title)}</div></div>`:
+ `<div><button class="gi" data-t="${esc(g.title)}" data-s="${esc(g.after)}" aria-label="Enlarge ${esc(g.title)}">${photo(g.after,g.title)}</button><div class="gmeta">${esc(g.title)}</div></div>`).join("");
+ $$(".ba").forEach(b=>{const r=$("input",b);r.oninput=()=>{const v=r.value;$(".before",b).style.clipPath=`inset(0 ${100-v}% 0 0)`;$(".bar",b).style.left=v+"%"}});
+ $$(".gi").forEach(b=>b.onclick=()=>{$("#lbBox").innerHTML=photo(b.dataset.s,b.dataset.t);$("#lb").classList.add("on");$("#lbX").focus()});
+}
+drawGallery("All");
+$$("#filters button").forEach(b=>b.onclick=()=>{$$("#filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawGallery(b.textContent)});
+const closeLB=()=>$("#lb").classList.remove("on");$("#lbX").onclick=closeLB;$("#lb").onclick=e=>{if(e.target.id==="lb")closeLB()};document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLB()});
+/* reviews: swipe carousel with auto-slide */
+const track=$("#track");
+function initTrack(){
+ if(!REVIEWS.length){track.innerHTML="<p class='lead'>Reviews will appear here.</p>";return}
+ track.innerHTML=REVIEWS.map(r=>`<article class="rv"><div class="stars" aria-label="${r.stars} out of 5 stars">${"★".repeat(r.stars||0)}</div><blockquote>“${esc(r.text)}”</blockquote><p class="who">${esc(r.name||"")}</p></article>`).join("");
+ const cards=$$(".rv",track),step=()=>cards[0].offsetWidth+16;
+ const go=d=>{const max=track.scrollWidth-track.clientWidth;let x=track.scrollLeft+d*step();if(x>max+4)x=0;if(x<-4)x=max;track.scrollTo({left:x,behavior:"smooth"})};
+ $("#rn").onclick=()=>go(1);$("#rp").onclick=()=>go(-1);
+ let t=setInterval(()=>go(1),5000);
+ ["pointerdown","mouseenter","focusin","touchstart"].forEach(e=>track.addEventListener(e,()=>clearInterval(t),{passive:true}));
+ track.addEventListener("mouseleave",()=>{clearInterval(t);t=setInterval(()=>go(1),5000)});
+}
+initTrack();
+/* inspiration */
+$("#board").innerHTML=INSPIRE.map(i=>`<div style="aspect-ratio:${i[1]==1?"3/4":"4/5"}">${photo("",i[0])}<span class="cap">${esc(i[0])}</span></div>`).join("");
+/* quiz */
+const QZ=[{q:"What is your event?",o:["Wedding","Engagement","Reception","Party or guest"]},{q:"Which style do you prefer?",o:["Natural & minimal","Classic & traditional","Glam & bold"]}];
+const RESULT={"Natural & minimal":"a soft, dewy look that enhances your own features","Classic & traditional":"a timeless, defined look with rich colour","Glam & bold":"a camera-ready glam look with sculpted detail"};
+let qa=[];
+function quiz(){
+ const q=$("#quiz");
+ if(qa.length<QZ.length){const c=QZ[qa.length];q.innerHTML=`<p class="lead">${c.q}</p><div class="opts">${c.o.map(o=>`<button>${esc(o)}</button>`).join("")}</div>`;$$("button",q).forEach(b=>b.onclick=()=>{qa.push(b.textContent);quiz()});}
+ else{q.innerHTML=`<p class="lead">For your ${esc(qa[0].toLowerCase())}, we suggest ${RESULT[qa[1]]}.</p><div class="ph" style="min-height:170px;margin-bottom:1rem"><span>${esc(qa[1])} inspiration<br><small>Add matching photos</small></span></div><button class="btn sm" id="qb">Book this look</button> <button class="btn ghost sm" id="qr">Start again</button>`;
+  $("#qr").onclick=()=>{qa=[];quiz()};$("#qb").onclick=()=>{$("#s").value=qa[1].startsWith("Natural")?"Natural & Minimal":qa[1].startsWith("Classic")?"Traditional":"Glam";location.hash="book"}}
+}
+quiz();
+/* countdown */
+let ct;
+$("#cdDate").onchange=e=>{clearInterval(ct);const t=new Date(e.target.value+"T00:00:00");const tick=()=>{let d=Math.max(0,t-Date.now())/1000;const v=[Math.floor(d/86400),Math.floor(d%86400/3600),Math.floor(d%3600/60),Math.floor(d%60)];$$("#cd b").forEach((b,i)=>b.textContent=v[i])};tick();ct=setInterval(tick,1000)};
+/* booking */
+$("#e").innerHTML=EVENTS.map(e=>`<option>${e}</option>`).join("");
+$("#d").min=new Date().toISOString().slice(0,10);
+$("#form").onsubmit=e=>{e.preventDefault();const m=$("#msg");m.style.display="block";
+ if(!$("#n").value.trim()||!$("#p").value.trim()){m.textContent="Please enter your name and phone number.";return}
+ const t=`Hello Rakshi Bridal Makeover, I would like to book an appointment.\nName: ${$("#n").value}\nPhone: ${$("#p").value}\nEvent date: ${$("#d").value||"Not decided"}\nEvent type: ${$("#e").value}\nPreferred style: ${$("#s").value}\nLocation: ${$("#l").value||"-"}\nRequirements: ${$("#a").value||"-"}`;
+ m.textContent=openWA(t)?"Thank you. WhatsApp is opening with your details.":"Your details are ready, but the WhatsApp number has not been added yet."};
+/* contact */
+$("#cPhone").textContent=CONFIG.phone||"Phone number coming soon";
+$("#cLoc").textContent=CONFIG.location||"Service location coming soon";
+$("#cHrs").textContent=CONFIG.hours||"Business hours coming soon";
+</script></body></html>
